@@ -45,5 +45,27 @@
     "filter_by_driver": "Filter by driver",
     "table_layout": "Table layout"
   },
+  "quark_qr": {
+    "title": "Quark QR Code Login",
+    "scan_button": "Scan QR Code",
+    "refresh": "Refresh QR Code",
+    "rescan": "Scan Again",
+    "desc_add": "Scan with the Quark mobile app to authorize automatically without manually copying cookies. You can still paste a Cookie below instead.",
+    "desc_edit": "Scan with the Quark mobile app to refresh and replace this storage's Cookie automatically, or edit the Cookie field below manually.",
+    "generating": "Generating Quark QR code...",
+    "scan_instruction": "Open the Quark mobile app and scan this QR code to confirm login.",
+    "expires_in": "Expires in {{seconds}}s",
+    "status_waiting": "Waiting for scan",
+    "status_authorized": "Authorized",
+    "status_expired": "Expired",
+    "status_error": "Error",
+    "authorized_toast": "Quark QR authorization succeeded",
+    "authorized_add_hint": "Quark authorization succeeded. Click Add below to save and mount this storage (manually editing Cookie will clear this QR session).",
+    "authorized_edit_hint": "Quark authorization succeeded. Click Save below to replace the Cookie (manually editing Cookie will clear this QR session).",
+    "expired_hint": "QR code expired. Click Refresh QR Code to generate a new one.",
+    "retrying": "Connection interrupted, retrying...",
+    "start_failed": "Failed to generate Quark QR code",
+    "poll_failed": "Failed to check Quark QR login status"
+  },
   "no_storage_content": "failed get storage: storage not found; please add a storage first"
 }

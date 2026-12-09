@@ -353,6 +353,8 @@ const Item = (props: ItemProps) => {
               props.driver === "common"
                 ? `storages.common.${props.name}-tips`
                 : `drivers.${props.driver}.${props.name}-tips`,
+              undefined,
+              props.help,
             )}
           />
         </FormHelperText>
