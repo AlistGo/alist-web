@@ -13,6 +13,7 @@ import {
 } from "~/types"
 import { createStore, produce } from "solid-js/store"
 import { Item } from "./Item"
+import { QuarkQrLogin } from "./QuarkQrLogin"
 import { ResponsiveGrid } from "../common/ResponsiveGrid"
 
 interface DriverInfo {
@@ -108,9 +109,18 @@ const AddOrEdit = () => {
   }
   const [storage, setStorage] = createStore<Storage>({} as Storage)
   const [addition, setAddition] = createStore<Addition>({})
+  const [quarkQrSessionId, setQuarkQrSessionId] = createSignal("")
   const [okLoading, ok] = useFetch((): PResp<{ id: number }> => {
-    setStorage("addition", JSON.stringify(addition))
-    return r.post(`/admin/storage/${id ? "update" : "create"}`, storage)
+    const additionStr = JSON.stringify(addition)
+    setStorage("addition", additionStr)
+    const payload: Storage & { quark_qr_session_id?: string } = {
+      ...storage,
+      addition: additionStr,
+    }
+    if (storage.driver === "Quark" && quarkQrSessionId()) {
+      payload.quark_qr_session_id = quarkQrSessionId()
+    }
+    return r.post(`/admin/storage/${id ? "update" : "create"}`, payload)
   })
   const alert = createMemo(() => {
     const raw = drivers()[storage.driver]?.config.alert?.trim()
@@ -169,6 +179,7 @@ const AddOrEdit = () => {
                 GetDefaultValue(item.type, item.default) as any,
               )
             }
+            setQuarkQrSessionId("")
             setStorage("driver", value)
           }}
         />
@@ -181,6 +192,14 @@ const AddOrEdit = () => {
               alert()!.fallbackText,
             )}
           </Alert>
+        </Show>
+        <Show when={storage.driver === "Quark"}>
+          <QuarkQrLogin
+            sessionId={quarkQrSessionId()}
+            isEdit={id !== undefined}
+            onAuthorized={setQuarkQrSessionId}
+            onClear={() => setQuarkQrSessionId("")}
+          />
         </Show>
       </VStack>
       <ResponsiveGrid>
@@ -209,10 +228,24 @@ const AddOrEdit = () => {
               >
                 <Item
                   {...item}
+                  required={
+                    storage.driver === "Quark" &&
+                    item.name === "cookie" &&
+                    quarkQrSessionId() !== ""
+                      ? false
+                      : item.required
+                  }
                   driver={storage.driver}
                   additionValues={addition}
                   value={addition[item.name] as any}
                   onChange={(val: any) => {
+                    if (
+                      storage.driver === "Quark" &&
+                      item.name === "cookie" &&
+                      quarkQrSessionId()
+                    ) {
+                      setQuarkQrSessionId("")
+                    }
                     setAddition(item.name, val)
                   }}
                 />
@@ -238,7 +271,14 @@ const AddOrEdit = () => {
               back()
             },
             (msg, code) => {
-              if (resp.data.id) {
+              if (
+                code === 409 &&
+                storage.driver === "Quark" &&
+                quarkQrSessionId()
+              ) {
+                setQuarkQrSessionId("")
+              }
+              if (resp.data?.id) {
                 to(`/@manage/storages/edit/${resp.data.id}`)
               }
             },

@@ -126,7 +126,13 @@ export function StorageListItem(props: StorageProps) {
       <Td>{props.storage.mount_path}</Td>
       <Td>{t(`drivers.drivers.${props.storage.driver}`)}</Td>
       <Td>{props.storage.order}</Td>
-      <Td>{props.storage.status}</Td>
+      <Td>
+        <Box
+          css={{ wordBreak: "break-all" }}
+          overflowX="auto"
+          innerHTML={props.storage.status}
+        />
+      </Td>
       <Td>{props.storage.remark}</Td>
       <Td>
         <HStack spacing="$2">
