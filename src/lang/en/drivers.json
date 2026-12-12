@@ -1044,7 +1044,6 @@
   },
   "Quark": {
     "cookie": "Cookie",
-    "cookie-tips": "Use Quark QR Code Login above, leave empty to scan QR code after saving, or paste your Quark Cookie directly",
     "down_concurrency": "Down concurrency",
     "down_concurrency-tips": "concurrency of ranged download, 0 to disable ranged download",
     "down_part_size": "Down part size",
