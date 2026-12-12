@@ -1044,6 +1044,7 @@
   },
   "Quark": {
     "cookie": "Cookie",
+    "cookie-tips": "留空并保存即可展示夸克扫码登录二维码（扫码确认后自动获取并保存 Cookie；UC 驱动仍需填写 Cookie）",
     "down_concurrency": "Down concurrency",
     "down_concurrency-tips": "concurrency of ranged download, 0 to disable ranged download",
     "down_part_size": "Down part size",
@@ -1409,6 +1410,7 @@
   },
   "UC": {
     "cookie": "Cookie",
+    "cookie-tips": "留空并保存即可展示夸克扫码登录二维码（扫码确认后自动获取并保存 Cookie；UC 驱动仍需填写 Cookie）",
     "down_concurrency": "Down concurrency",
     "down_concurrency-tips": "concurrency of ranged download, 0 to disable ranged download",
     "down_part_size": "Down part size",
