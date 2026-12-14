@@ -185,6 +185,29 @@
     "username": "Username",
     "validate_code": "Validate code"
   },
+  "189CloudTV": {
+    "access_token": "Access token",
+    "access_token-tips": "Leave blank to sign in using the QR code or login link",
+    "family_id": "Family id",
+    "order_by": "Order by",
+    "order_bys": {
+      "filename": "Filename",
+      "filesize": "Filesize",
+      "lastOpTime": "LastOpTime"
+    },
+    "order_direction": "Order direction",
+    "order_directions": {
+      "asc": "Asc",
+      "desc": "Desc"
+    },
+    "rapid_upload": "Rapid upload",
+    "root_folder_id": "Root folder id",
+    "type": "Type",
+    "types": {
+      "family": "Family",
+      "personal": "Personal"
+    }
+  },
   "360AIYunPan": {
     "api_key": "Api key",
     "api_key-tips": "360 AI YunPan API key; used when auth_type=api_key",
@@ -1567,6 +1590,9 @@
       "alert": "You can try to use 189PC driver if this driver does not work."
     },
     "189CloudPC": {},
+    "189CloudTV": {
+      "alert": "Leave login fields blank, save, then open the login link or scan the QR code in the storage status. After signing in, disable and enable the storage."
+    },
     "360AIYunPan": {
       "alert": "api_key mode supports list/link/upload/mkdir/rename/move/delete; cookie mode supports list/link/mkdir/rename/move/delete only, and forces web proxy because direct download URLs require web headers."
     },
@@ -1679,6 +1705,7 @@
     "139Yun": "139Yun",
     "189Cloud": "189Cloud",
     "189CloudPC": "189CloudPC",
+    "189CloudTV": "189CloudTV",
     "360AIYunPan": "360AIYunPan",
     "AList V2": "AList V2",
     "AList V3": "AList V3",
