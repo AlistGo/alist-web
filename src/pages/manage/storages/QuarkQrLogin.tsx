@@ -11,7 +11,7 @@ import {
   useColorModeValue,
   VStack,
 } from "@hope-ui/solid"
-import { createEffect, createSignal, onCleanup, Show } from "solid-js"
+import { batch, createEffect, createSignal, onCleanup, Show } from "solid-js"
 import { useT } from "~/hooks"
 import { PResp } from "~/types"
 import { handleRespWithoutNotify, notify, r } from "~/utils"
@@ -146,11 +146,13 @@ export const QuarkQrLogin = (props: QuarkQrLoginProps) => {
       const status = resp.data?.status
       if (status === "authorized") {
         stopTimers()
-        setQrImage("")
-        setRemainingSec(0)
-        setErrorMsg("")
-        setPhase("authorized")
-        props.onAuthorized(sid)
+        batch(() => {
+          props.onAuthorized(sid)
+          setQrImage("")
+          setRemainingSec(0)
+          setErrorMsg("")
+          setPhase("authorized")
+        })
         notify.success(t("storages.quark_qr.authorized_toast"))
         return
       }
@@ -187,12 +189,14 @@ export const QuarkQrLogin = (props: QuarkQrLoginProps) => {
     stopTimers()
     const gen = ++generation
     consecutiveErrors = 0
-    props.onClear()
-    setQrImage("")
-    setRemainingSec(0)
-    setErrorMsg("")
-    setRetryingHint("")
-    setPhase("loading")
+    batch(() => {
+      setPhase("loading")
+      props.onClear()
+      setQrImage("")
+      setRemainingSec(0)
+      setErrorMsg("")
+      setRetryingHint("")
+    })
 
     const resp = await (r.post(
       "/admin/storage/quark_qr/start",
@@ -296,7 +300,7 @@ export const QuarkQrLogin = (props: QuarkQrLoginProps) => {
           <Text fontWeight="$semibold">{t("storages.quark_qr.title")}</Text>
           <Show when={statusBadge()}>
             {(badge) => (
-              <Badge colorScheme={badge().colorScheme}>{badge().label}</Badge>
+              <Badge colorScheme={badge.colorScheme}>{badge.label}</Badge>
             )}
           </Show>
         </HStack>
