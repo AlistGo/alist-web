@@ -150,8 +150,16 @@
     "username": "Username"
   },
   "189CloudPC": {
+    "access_token": "Access token",
+    "access_token-tips": "Clear both tokens to sign in again",
     "family_id": "Family id",
     "family_transfer": "Family transfer",
+    "login_type": "Login type",
+    "login_type-tips": "For QR login, save, scan in the 189 Cloud app, then save again",
+    "login_types": {
+      "password": "Password",
+      "qrcode": "Qrcode"
+    },
     "no_use_ocr": "No use ocr",
     "order_by": "Order by",
     "order_bys": {
@@ -166,6 +174,8 @@
     },
     "password": "Password",
     "rapid_upload": "Rapid upload",
+    "refresh_token": "Refresh token",
+    "refresh_token-tips": "Clear both tokens to switch accounts",
     "root_folder_id": "Root folder id",
     "strip_emoji": "Strip emoji",
     "strip_emoji-tips": "Remove four-byte characters (e.g., emoji) before upload",
@@ -182,6 +192,8 @@
     },
     "upload_thread": "Upload thread",
     "upload_thread-tips": "1\u003c=thread\u003c=32",
+    "user_finger": "User finger",
+    "user_finger-tips": "Generated automatically when empty",
     "username": "Username",
     "validate_code": "Validate code"
   },
