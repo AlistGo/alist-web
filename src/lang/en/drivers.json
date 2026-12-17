@@ -940,8 +940,13 @@
     "two_fa_secret-tips": "2FA secret"
   },
   "MiCloud": {
-    "root_folder_id": "Root folder ID",
-    "upload_concurrency": "Upload concurrency"
+    "pass_token": "Pass token",
+    "pass_token-tips": "Private long-lived Xiaomi login token. Leave blank when using QR or SMS sign-in.",
+    "root_folder_id": "Root folder id",
+    "upload_concurrency": "Upload concurrency",
+    "upload_concurrency-tips": "Concurrent 4 MiB uploads (1–16). Xiaomi Cloud does not accept empty files.",
+    "user_id": "User id",
+    "user_id-tips": "Sign in with a QR code or SMS, or enter the Xiaomi account ID and pass token."
   },
   "Misskey": {
     "access_token": "Access token",
@@ -1509,19 +1514,18 @@
     "root_folder_path": "Root folder path"
   },
   "WPS": {
-    "cookie": "KDocs Cookie",
-    "cookie-tips": "Paste the full Cookie from your signed-in kdocs.cn browser session, including wps_sid.",
-    "custom_ua": "Custom User-Agent",
-    "custom_ua-tips": "Optional. If using a Cookie, match the User-Agent of the browser you signed in with.",
-    "mode": "Account type",
-    "mode-tips": "Auto detects the account type when you sign in.",
+    "cookie": "Cookie",
+    "cookie-tips": "Scan the QR code or enter the kdocs.cn Cookie containing wps_sid.",
+    "custom_ua": "Custom ua",
+    "custom_ua-tips": "Optional User-Agent for WPS requests.",
+    "mode": "Mode",
+    "mode-tips": "Fallback if WPS does not report the account type. Auto defaults to Personal.",
     "modes": {
       "Auto": "Auto",
-      "Personal": "Personal",
-      "Business": "WPS 365 Business"
+      "Business": "Business",
+      "Personal": "Personal"
     },
-    "root_folder_path": "Root folder path",
-    "root_folder_path-tips": "Use / to show all groups or /Group/Folder for a specific folder."
+    "root_folder_path": "Root folder path"
   },
   "WebDav": {
     "address": "Address",
@@ -1775,7 +1779,7 @@
     "MediaFire": "MediaFire",
     "MediaTrack": "MediaTrack",
     "Mega_nz": "Mega nz",
-    "MiCloud": "MiCloud (小米云盘)",
+    "MiCloud": "MiCloud",
     "Misskey": "Misskey",
     "MoPan": "MoPan",
     "NeteaseMusic": "NeteaseMusic",
@@ -1810,7 +1814,7 @@
     "UrlTree": "UrlTree",
     "VTencent": "VTencent",
     "Virtual": "Virtual",
-    "WPS": "WPS (KDocs)",
+    "WPS": "WPS",
     "WebDav": "WebDav",
     "WeiYun": "WeiYun",
     "WoPan": "WoPan",
