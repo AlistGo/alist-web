@@ -14,6 +14,8 @@ import {
 import { createStore, produce } from "solid-js/store"
 import { Item } from "./Item"
 import { QuarkQrLogin } from "./QuarkQrLogin"
+import { MiCloudLogin } from "./MiCloudLogin"
+import { WpsQrLogin } from "./WpsQrLogin"
 import { ResponsiveGrid } from "../common/ResponsiveGrid"
 
 interface DriverInfo {
@@ -110,16 +112,50 @@ const AddOrEdit = () => {
   const [storage, setStorage] = createStore<Storage>({} as Storage)
   const [addition, setAddition] = createStore<Addition>({})
   const [quarkQrSessionId, setQuarkQrSessionId] = createSignal("")
+  const [loginId, setLoginId] = createSignal("")
+  const [loginPending, setLoginPending] = createSignal(false)
+  const updateLogin = (sessionId: string, pending: boolean) => {
+    setLoginId(sessionId)
+    setLoginPending(pending)
+  }
+  const needsLogin = () => {
+    if (loginPending()) return true
+    if (id || loginId()) return false
+    if (storage.driver === "WPS") return !String(addition.cookie ?? "").trim()
+    if (storage.driver === "MiCloud")
+      return (
+        !String(addition.user_id ?? "").trim() ||
+        !String(addition.pass_token ?? "").trim()
+      )
+    return false
+  }
   const [okLoading, ok] = useFetch((): PResp<{ id: number }> => {
-    const additionStr = JSON.stringify(addition)
+    const additionStr = JSON.stringify(
+      storage.driver === "WPS" && loginId()
+        ? { ...addition, cookie: "" }
+        : storage.driver === "MiCloud" && loginId()
+          ? {
+              root_folder_id: addition.root_folder_id,
+              upload_concurrency: addition.upload_concurrency,
+            }
+          : addition,
+    )
     setStorage("addition", additionStr)
-    const payload: Storage & { quark_qr_session_id?: string } = {
+    const payload: Storage & {
+      quark_qr_session_id?: string
+      cloud_login_id?: string
+      wps_qr_session_id?: string
+    } = {
       ...storage,
       addition: additionStr,
     }
     if (storage.driver === "Quark" && quarkQrSessionId()) {
       payload.quark_qr_session_id = quarkQrSessionId()
     }
+    if (storage.driver === "MiCloud" && loginId())
+      payload.cloud_login_id = loginId()
+    if (storage.driver === "WPS" && loginId())
+      payload.wps_qr_session_id = loginId()
     return r.post(`/admin/storage/${id ? "update" : "create"}`, payload)
   })
   const alert = createMemo(() => {
@@ -180,6 +216,7 @@ const AddOrEdit = () => {
               )
             }
             setQuarkQrSessionId("")
+            updateLogin("", false)
             setStorage("driver", value)
           }}
         />
@@ -201,6 +238,27 @@ const AddOrEdit = () => {
             onClear={() => setQuarkQrSessionId("")}
           />
         </Show>
+        <Show when={storage.driver === "MiCloud"}>
+          <MiCloudLogin
+            storageId={Number(id || 0)}
+            addition={addition}
+            sessionId={loginId()}
+            saving={okLoading()}
+            onLogin={updateLogin}
+            onChange={(key, value) => setAddition(key, value)}
+          />
+        </Show>
+        <Show when={storage.driver === "WPS"}>
+          <WpsQrLogin
+            sessionId={loginId()}
+            cookie={String(addition.cookie ?? "")}
+            customUA={String(addition.custom_ua ?? "")}
+            isEdit={id !== undefined}
+            saving={okLoading()}
+            onLogin={updateLogin}
+            onCookie={(value) => setAddition("cookie", value)}
+          />
+        </Show>
       </VStack>
       <ResponsiveGrid>
         <Show when={drivers()[storage.driver]}>
@@ -220,11 +278,18 @@ const AddOrEdit = () => {
           <For each={drivers()[storage.driver].additional}>
             {(item) => (
               <Show
-                when={isItemVisible(
-                  item,
-                  addition,
-                  drivers()[storage.driver].additional,
-                )}
+                when={
+                  !(
+                    storage.driver === "MiCloud" &&
+                    ["user_id", "pass_token"].includes(item.name)
+                  ) &&
+                  !(storage.driver === "WPS" && item.name === "cookie") &&
+                  isItemVisible(
+                    item,
+                    addition,
+                    drivers()[storage.driver].additional,
+                  )
+                }
               >
                 <Item
                   {...item}
@@ -257,6 +322,7 @@ const AddOrEdit = () => {
       <Button
         mt="$2"
         loading={okLoading()}
+        disabled={needsLogin()}
         onClick={async () => {
           if (drivers()[storage.driver].config.need_ms) {
             notify.info(t("manage.add_storage-tips"))
@@ -278,6 +344,7 @@ const AddOrEdit = () => {
               ) {
                 setQuarkQrSessionId("")
               }
+              if (code === 409 && loginId()) updateLogin("", false)
               if (resp.data?.id) {
                 to(`/@manage/storages/edit/${resp.data.id}`)
               }

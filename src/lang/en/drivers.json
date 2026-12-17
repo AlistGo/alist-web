@@ -939,6 +939,10 @@
     "two_fa_secret": "Two fa secret",
     "two_fa_secret-tips": "2FA secret"
   },
+  "MiCloud": {
+    "root_folder_id": "Root folder ID",
+    "upload_concurrency": "Upload concurrency"
+  },
   "Misskey": {
     "access_token": "Access token",
     "endpoint": "Endpoint",
@@ -1504,6 +1508,21 @@
     "num_folder": "Num folder",
     "root_folder_path": "Root folder path"
   },
+  "WPS": {
+    "cookie": "KDocs Cookie",
+    "cookie-tips": "Paste the full Cookie from your signed-in kdocs.cn browser session, including wps_sid.",
+    "custom_ua": "Custom User-Agent",
+    "custom_ua-tips": "Optional. If using a Cookie, match the User-Agent of the browser you signed in with.",
+    "mode": "Account type",
+    "mode-tips": "Auto detects the account type when you sign in.",
+    "modes": {
+      "Auto": "Auto",
+      "Personal": "Personal",
+      "Business": "WPS 365 Business"
+    },
+    "root_folder_path": "Root folder path",
+    "root_folder_path-tips": "Use / to show all groups or /Group/Folder for a specific folder."
+  },
   "WebDav": {
     "address": "Address",
     "password": "Password",
@@ -1649,6 +1668,7 @@
     "MediaFire": {},
     "MediaTrack": {},
     "Mega_nz": {},
+    "MiCloud": {},
     "Misskey": {},
     "MoPan": {
       "alert": "This network disk may store your password in clear text. Please set your password carefully"
@@ -1687,6 +1707,7 @@
     "UrlTree": {},
     "VTencent": {},
     "Virtual": {},
+    "WPS": {},
     "WebDav": {},
     "WeiYun": {},
     "WoPan": {},
@@ -1754,6 +1775,7 @@
     "MediaFire": "MediaFire",
     "MediaTrack": "MediaTrack",
     "Mega_nz": "Mega nz",
+    "MiCloud": "MiCloud (小米云盘)",
     "Misskey": "Misskey",
     "MoPan": "MoPan",
     "NeteaseMusic": "NeteaseMusic",
@@ -1788,6 +1810,7 @@
     "UrlTree": "UrlTree",
     "VTencent": "VTencent",
     "Virtual": "Virtual",
+    "WPS": "WPS (KDocs)",
     "WebDav": "WebDav",
     "WeiYun": "WeiYun",
     "WoPan": "WoPan",

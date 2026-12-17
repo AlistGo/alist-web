@@ -35,11 +35,18 @@ instance.interceptors.request.use(
   },
 )
 
+// Login responses contain QR codes or temporary session IDs. Axios errors
+// may also carry the phone number, SMS code or manual credentials in config.
+const hasStorageCredentials = (url = "") =>
+  /^\/admin\/storage\/(?:cloud_login|wps_qr|create|update|get|list)(?:[/?]|$)/.test(
+    url,
+  )
+
 // response interceptor
 instance.interceptors.response.use(
   (response) => {
     const resp = response.data
-    log(resp)
+    if (!hasStorageCredentials(response.config.url)) log(resp)
     // if (resp.code === 401) {
     //   notify.error(resp.message);
     //   bus.emit(
@@ -51,7 +58,11 @@ instance.interceptors.response.use(
   },
   (error) => {
     // response error
-    console.error(error) // for debug
+    if (hasStorageCredentials(error.config?.url)) {
+      console.error("Storage request failed", error.response?.status)
+    } else {
+      console.error(error)
+    }
 
     // 处理403状态码下的特定错误
     if (error.response?.status === 403) {
