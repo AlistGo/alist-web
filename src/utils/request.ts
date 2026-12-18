@@ -38,9 +38,7 @@ instance.interceptors.request.use(
 // Login responses contain QR codes or temporary session IDs. Axios errors
 // may also carry the phone number, SMS code or manual credentials in config.
 const hasStorageCredentials = (url = "") =>
-  /^\/admin\/storage\/(?:cloud_login|wps_qr|create|update|get|list)(?:[/?]|$)/.test(
-    url,
-  )
+  /^\/admin\/storage\/(?:login|create|update|get|list)(?:[/?]|$)/.test(url)
 
 // response interceptor
 instance.interceptors.response.use(
