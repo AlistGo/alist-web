@@ -26,6 +26,7 @@ import { createStore } from "solid-js/store"
 import { useT, useUtil } from "~/hooks"
 import { PResp } from "~/types"
 import { handleRespWithoutNotify, r } from "~/utils"
+import { CaptchaSandbox, LoginCaptcha } from "./CaptchaSandbox"
 
 // Interactive sign-in for drivers that list login methods in their driver
 // info. Credentials stay on the server: the page only keeps the session ID
@@ -54,6 +55,7 @@ interface LoginStep {
   inputs?: LoginInput[]
   actions?: string[]
   expires_in?: number
+  captcha?: LoginCaptcha
 }
 
 interface StepResult {
@@ -347,7 +349,14 @@ export const StorageLogin = (props: Props) => {
               {t("storages.login.copy")}
             </Button>
           </Show>
-          <Show when={step()!.state === "input"}>
+          <Show when={step()!.captcha && step()!.state === "input"}>
+            <CaptchaSandbox
+              captcha={step()!.captcha!}
+              onSolved={(input) => submit(input)}
+              onError={(message) => setError(message)}
+            />
+          </Show>
+          <Show when={step()!.state === "input" && !step()!.captcha}>
             <For each={step()!.inputs ?? []}>
               {(input) => (
                 <FormControl>
@@ -371,7 +380,7 @@ export const StorageLogin = (props: Props) => {
             </For>
           </Show>
           <HStack spacing="$2" flexWrap="wrap">
-            <Show when={step()!.state === "input"}>
+            <Show when={step()!.state === "input" && !step()!.captcha}>
               <Button size="sm" loading={busy()} onClick={submitInputs}>
                 {t(
                   step()!.inputs?.length

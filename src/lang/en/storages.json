@@ -68,11 +68,16 @@
       "solve_captcha": "Open the link and solve the captcha. The page then redirects to an xlaccsdk01:// address containing captcha_token=… (look in the browser developer tools if nothing seems to happen). Paste that address or the token here, or leave it empty to try again.",
       "verify_sign_in": "The provider wants to verify this sign-in. Open the link, finish the verification there (usually an SMS code), then continue.",
       "enter_captcha": "Enter the characters shown in the image.",
+      "solve_widget_captcha": "Complete the verification check.",
+      "verify_identify": "HeyTap wants another verification after the SMS code. Complete it in the page.",
+      "enter_account_password": "HeyTap wants the account password after the SMS code.",
+      "trust_device_password": "OPPO Cloud wants the account password to trust this browser before the drive can be listed.",
       "xunlei_review_console": "Xunlei asks to verify this sign-in. On a computer, open the link, press F12, paste the command below into the console and press Enter. Pass the SMS check on that page (it does not come back here), then copy the creditkey printed in the console and paste it here. Leave it empty to retry with the current key."
     },
     "inputs": {
       "code": "Verification code",
       "phone": "Mobile number",
+      "password": "Account password",
       "captcha_token": "Captcha token",
       "captcha": "Captcha",
       "credit_key": "Credit key (creditkey)"
@@ -94,7 +99,8 @@
     "expired": "The sign-in expired. Start again.",
     "failed": "The sign-in failed. Try again.",
     "fill_fields": "Fill in {{fields}} first.",
-    "copy": "Copy"
+    "copy": "Copy",
+    "captcha_blocked": "This captcha source is not allowed."
   },
   "no_storage_content": "failed get storage: storage not found; please add a storage first"
 }
