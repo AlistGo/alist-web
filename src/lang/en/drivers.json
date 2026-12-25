@@ -151,11 +151,16 @@
   },
   "189CloudPC": {
     "access_token": "Access token",
-    "access_token-tips": "Filled in by signing in. Clear both tokens to switch accounts",
+    "access_token-tips": "Clear both tokens to sign in again",
     "family_id": "Family id",
     "family_transfer": "Family transfer",
+    "login_type": "Login type",
+    "login_type-tips": "For QR login, save, scan in the 189 Cloud app, then save again",
+    "login_types": {
+      "password": "Password",
+      "qrcode": "Qrcode"
+    },
     "no_use_ocr": "No use ocr",
-    "no_use_ocr-tips": "Do not solve captchas with the OCR API when signing in with the password automatically",
     "order_by": "Order by",
     "order_bys": {
       "filename": "Filename",
@@ -170,7 +175,7 @@
     "password": "Password",
     "rapid_upload": "Rapid upload",
     "refresh_token": "Refresh token",
-    "refresh_token-tips": "Filled in by signing in",
+    "refresh_token-tips": "Clear both tokens to switch accounts",
     "root_folder_id": "Root folder id",
     "strip_emoji": "Strip emoji",
     "strip_emoji-tips": "Remove four-byte characters (e.g., emoji) before upload",
@@ -190,11 +195,11 @@
     "user_finger": "User finger",
     "user_finger-tips": "Generated automatically when empty",
     "username": "Username",
-    "username-tips": "Optional. With the password, AList signs in again by itself when the session expires"
+    "validate_code": "Validate code"
   },
   "189CloudTV": {
     "access_token": "Access token",
-    "access_token-tips": "Filled in by signing in on the storage page",
+    "access_token-tips": "Leave blank to sign in using the QR code or login link",
     "family_id": "Family id",
     "order_by": "Order by",
     "order_bys": {
@@ -781,21 +786,29 @@
   },
   "GuangYaPan": {
     "access_token": "Access token",
-    "access_token-tips": "Filled in by the SMS sign-in on this page; optional when refresh_token is set",
+    "access_token-tips": "Bearer access token (optional if refresh_token is provided)",
+    "captcha_token": "Captcha token",
+    "captcha_token-tips": "Captcha token required by /v1/auth/verification",
     "client_id": "Client id",
     "device_id": "Device id",
-    "device_id-tips": "Optional custom device ID (32 hex characters); generated when empty and saved by the sign-in",
+    "device_id-tips": "Optional custom device id (32 hex chars), auto-generated when empty",
     "order_by": "Order by",
     "order_by-tips": "Sort field used by the file list",
     "page_size": "Page size",
     "phone_number": "Phone number",
-    "phone_number-tips": "Phone number to sign in with by SMS, e.g. +86 13800000000",
+    "phone_number-tips": "Phone number for SMS login, e.g. +86 13800000000",
     "refresh_token": "Refresh token",
-    "refresh_token-tips": "Filled in by the SMS sign-in on this page; used to renew the access token",
+    "refresh_token-tips": "Refresh token for auto-login/auto-refresh",
     "root_path": "Root path",
     "root_path-tips": "Full path of the root folder in GuangYa Pan",
+    "send_code": "Send code",
+    "send_code-tips": "Set true and save to send SMS code, it auto-resets to false after sending",
     "sort_type": "Sort type",
-    "sort_type-tips": "Sort direction used by the file list"
+    "sort_type-tips": "Sort direction used by the file list",
+    "verification_id": "Verification id",
+    "verification_id-tips": "Auto-generated after sending SMS code; do not edit manually",
+    "verify_code": "Verify code",
+    "verify_code-tips": "SMS verification code used with phone_number; fill then save to finish login"
   },
   "HalalCloud": {
     "app_id": "App id",
@@ -940,12 +953,12 @@
   },
   "MiCloud": {
     "pass_token": "Pass token",
-    "pass_token-tips": "Private long-lived Xiaomi sign-in token, filled in by the QR code or SMS sign-in. Leave it blank when you sign in on this page.",
+    "pass_token-tips": "Private long-lived Xiaomi login token. Leave blank when using QR or SMS sign-in.",
     "root_folder_id": "Root folder id",
     "upload_concurrency": "Upload concurrency",
     "upload_concurrency-tips": "Concurrent 4 MiB uploads (1–16). Xiaomi Cloud does not accept empty files.",
     "user_id": "User id",
-    "user_id-tips": "Filled in when you sign in with a QR code or SMS on this page. You can also enter the Xiaomi account ID and pass token yourself."
+    "user_id-tips": "Sign in with a QR code or SMS, or enter the Xiaomi account ID and pass token."
   },
   "Misskey": {
     "access_token": "Access token",
@@ -1075,7 +1088,7 @@
   },
   "Quark": {
     "cookie": "Cookie",
-    "cookie-tips": "Quark: sign in with the QR code on this page to fill it in, or paste the Cookie of a signed-in pan.quark.cn browser session. UC: paste the Cookie of a signed-in drive.uc.cn browser session.",
+    "cookie-tips": "Leave blank and save to show a Quark sign-in QR code; the Cookie is saved automatically after you confirm the scan. The UC driver still needs a Cookie.",
     "down_concurrency": "Down concurrency",
     "down_concurrency-tips": "concurrency of ranged download, 0 to disable ranged download",
     "down_part_size": "Down part size",
@@ -1295,17 +1308,16 @@
   },
   "Thunder": {
     "captcha_token": "Captcha token",
-    "captcha_token-tips": "Filled in when you sign in on the storage page",
+    "credit_key": "Credit key",
+    "credit_key-tips": "credit key,used for login",
     "device_id": "Device id",
     "password": "Password",
     "refresh_token": "Refresh token",
-    "refresh_token-tips": "Filled in when you sign in on the storage page",
     "root_folder_id": "Root folder id",
     "username": "Username"
   },
   "ThunderBrowser": {
     "captcha_token": "Captcha token",
-    "captcha_token-tips": "Filled in when you sign in on the storage page",
     "password": "Password",
     "remove_way": "Remove way",
     "remove_ways": {
@@ -1323,7 +1335,6 @@
     "captcha_sign": "Captcha sign",
     "captcha_sign-tips": "sign type is captcha_sign,this is required",
     "captcha_token": "Captcha token",
-    "captcha_token-tips": "Filled in when you sign in on the storage page",
     "client_id": "Client id",
     "client_secret": "Client secret",
     "client_version": "Client version",
@@ -1338,7 +1349,7 @@
     "password": "Password",
     "password-tips": "login type is user,this is required",
     "refresh_token": "Refresh token",
-    "refresh_token-tips": "login type is refresh_token,this is required. Filled in when you sign in on the storage page",
+    "refresh_token-tips": "login type is refresh_token,this is required",
     "remove_way": "Remove way",
     "remove_ways": {
       "delete": "Delete",
@@ -1365,10 +1376,11 @@
     "captcha_sign": "Captcha sign",
     "captcha_sign-tips": "sign type is captcha_sign,this is required",
     "captcha_token": "Captcha token",
-    "captcha_token-tips": "Filled in when you sign in on the storage page",
     "client_id": "Client id",
     "client_secret": "Client secret",
     "client_version": "Client version",
+    "credit_key": "Credit key",
+    "credit_key-tips": "credit key,used for login",
     "device_id": "Device id",
     "download_user_agent": "Download user agent",
     "login_type": "Login type",
@@ -1380,7 +1392,7 @@
     "password": "Password",
     "password-tips": "login type is user,this is required",
     "refresh_token": "Refresh token",
-    "refresh_token-tips": "login type is refresh_token,this is required. Filled in when you sign in on the storage page",
+    "refresh_token-tips": "login type is refresh_token,this is required",
     "root_folder_id": "Root folder id",
     "sign_type": "Sign type",
     "sign_types": {
@@ -1396,7 +1408,6 @@
   },
   "ThunderX": {
     "captcha_token": "Captcha token",
-    "captcha_token-tips": "Filled in when you sign in on the storage page",
     "password": "Password",
     "root_folder_id": "Root folder id",
     "use_video_url": "Use video url",
@@ -1408,7 +1419,6 @@
     "captcha_sign": "Captcha sign",
     "captcha_sign-tips": "sign type is captcha_sign,this is required",
     "captcha_token": "Captcha token",
-    "captcha_token-tips": "Filled in when you sign in on the storage page",
     "client_id": "Client id",
     "client_secret": "Client secret",
     "client_version": "Client version",
@@ -1423,7 +1433,7 @@
     "password": "Password",
     "password-tips": "login type is user,this is required",
     "refresh_token": "Refresh token",
-    "refresh_token-tips": "login type is refresh_token,this is required. Filled in when you sign in on the storage page",
+    "refresh_token-tips": "login type is refresh_token,this is required",
     "root_folder_id": "Root folder id",
     "sign_type": "Sign type",
     "sign_types": {
@@ -1444,7 +1454,7 @@
   },
   "UC": {
     "cookie": "Cookie",
-    "cookie-tips": "Quark: sign in with the QR code on this page to fill it in, or paste the Cookie of a signed-in pan.quark.cn browser session. UC: paste the Cookie of a signed-in drive.uc.cn browser session.",
+    "cookie-tips": "Leave blank and save to show a Quark sign-in QR code; the Cookie is saved automatically after you confirm the scan. The UC driver still needs a Cookie.",
     "down_concurrency": "Down concurrency",
     "down_concurrency-tips": "concurrency of ranged download, 0 to disable ranged download",
     "down_part_size": "Down part size",
@@ -1517,7 +1527,7 @@
   },
   "WPS": {
     "cookie": "Cookie",
-    "cookie-tips": "Filled in when you sign in with the WPS QR code on this page. You can also paste a kdocs.cn Cookie containing wps_sid.",
+    "cookie-tips": "Scan the QR code or enter the kdocs.cn Cookie containing wps_sid.",
     "custom_ua": "Custom ua",
     "custom_ua-tips": "Optional User-Agent for WPS requests.",
     "mode": "Mode",
@@ -1614,11 +1624,9 @@
     "189Cloud": {
       "alert": "You can try to use 189PC driver if this driver does not work."
     },
-    "189CloudPC": {
-      "alert": "Sign in on this page: scan the QR code with the Tianyi Cloud app, or use the username and password. With a saved username and password, AList signs in again by itself when the session expires."
-    },
+    "189CloudPC": {},
     "189CloudTV": {
-      "alert": "Sign in on this page: scan the QR code with the Tianyi Cloud app, or open the sign-in link."
+      "alert": "Leave login fields blank, save, then open the login link or scan the QR code in the storage status. After signing in, disable and enable the storage."
     },
     "360AIYunPan": {
       "alert": "api_key mode supports list/link/upload/mkdir/rename/move/delete; cookie mode supports list/link/mkdir/rename/move/delete only, and forces web proxy because direct download URLs require web headers."
@@ -1663,7 +1671,7 @@
     "GoogleDrive": {},
     "GooglePhoto": {},
     "GuangYaPan": {
-      "alert": "Sign in with SMS on this page: enter the phone number, then the code sent to it. The access and refresh tokens are saved with the storage and renewed automatically."
+      "alert": "Two-stage SMS login: (1) fill phone_number (+ captcha_token if needed), set send_code=true and save; (2) fill verify_code and save to finish login and auto-save access_token/refresh_token."
     },
     "HalalCloud": {},
     "ILanZou": {},
@@ -1721,9 +1729,6 @@
     "WoPan": {},
     "WuKongNetdisk": {},
     "YandexDisk": {},
-    "iCloudDrive": {
-      "alert": "Sign in with your Apple ID on this page and enter the code shown on your Apple device. The sign-in lasts about 30 days, then sign in again. Deleted files go to \"Recently Deleted\"."
-    },
     "pCloud": {}
   },
   "drivers": {
@@ -1827,29 +1832,7 @@
     "WoPan": "WoPan",
     "WuKongNetdisk": "WuKongNetdisk",
     "YandexDisk": "YandexDisk",
-    "iCloudDrive": "ICloudDrive",
     "pCloud": "PCloud"
-  },
-  "iCloudDrive": {
-    "apple_id": "Apple id",
-    "apple_id-tips": "Apple ID (email or phone)",
-    "client_id": "Client id",
-    "client_id-tips": "iCloud web client ID, keep the default",
-    "cookies": "Cookies",
-    "cookies-tips": "Filled in by signing in",
-    "password": "Password",
-    "password-tips": "Regular Apple ID password. App-specific passwords are NOT accepted",
-    "pcs_wait_seconds": "Pcs wait seconds",
-    "pcs_wait_seconds-tips": "Advanced Data Protection only: how long to wait for approval on a trusted device",
-    "region": "Region",
-    "region-tips": "china = accounts hosted on iCloud.com.cn (detected automatically in most cases)",
-    "regions": {
-      "china": "China",
-      "global": "Global"
-    },
-    "root_folder_id": "Root folder id",
-    "trust_token": "Trust token",
-    "trust_token-tips": "Filled in by signing in. Valid for about 30 days"
   },
   "pCloud": {
     "access_token": "Access token",
