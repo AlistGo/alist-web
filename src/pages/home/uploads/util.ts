@@ -25,7 +25,6 @@ export const traverseFileTree = async (entry: FileSystemEntry) => {
             for (let i = 0; i < entries.length; i++) {
               await internalProcess(entries[i], path + entry.name + "/")
             }
-            resolve({})
             /**
             why? https://stackoverflow.com/questions/3590058/does-html5-allow-drag-drop-upload-of-folders-or-a-folder-tree/53058574#53058574
             Unfortunately none of the existing answers are completely correct because 
@@ -38,6 +37,8 @@ export const traverseFileTree = async (entry: FileSystemEntry) => {
             */
             if (entries.length > 0) {
               readEntries()
+            } else {
+              resolve({})
             }
           }, errorCallback)
         }
