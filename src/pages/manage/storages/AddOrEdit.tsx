@@ -13,15 +13,14 @@ import {
 } from "~/types"
 import { createStore, produce } from "solid-js/store"
 import { Item } from "./Item"
-import { QuarkQrLogin } from "./QuarkQrLogin"
-import { MiCloudLogin } from "./MiCloudLogin"
-import { WpsQrLogin } from "./WpsQrLogin"
+import { LoginMethod, StorageLogin } from "./StorageLogin"
 import { ResponsiveGrid } from "../common/ResponsiveGrid"
 
 interface DriverInfo {
   common: DriverItem[]
   additional: DriverItem[]
   config: DriverConfig
+  login?: LoginMethod[]
 }
 
 function GetDefaultValue(type: Type, value?: string) {
@@ -111,53 +110,50 @@ const AddOrEdit = () => {
   }
   const [storage, setStorage] = createStore<Storage>({} as Storage)
   const [addition, setAddition] = createStore<Addition>({})
-  const [quarkQrSessionId, setQuarkQrSessionId] = createSignal("")
   const [loginId, setLoginId] = createSignal("")
   const [loginPending, setLoginPending] = createSignal(false)
   const updateLogin = (sessionId: string, pending: boolean) => {
     setLoginId(sessionId)
     setLoginPending(pending)
   }
-  const needsLogin = () => {
-    if (loginPending()) return true
-    if (id || loginId()) return false
-    if (storage.driver === "WPS") return !String(addition.cookie ?? "").trim()
-    if (storage.driver === "MiCloud")
-      return (
-        !String(addition.user_id ?? "").trim() ||
-        !String(addition.pass_token ?? "").trim()
-      )
-    return false
-  }
+  const loginMethods = () => drivers()[storage.driver]?.login ?? []
   const [okLoading, ok] = useFetch((): PResp<{ id: number }> => {
-    const additionStr = JSON.stringify(
-      storage.driver === "WPS" && loginId()
-        ? { ...addition, cookie: "" }
-        : storage.driver === "MiCloud" && loginId()
-          ? {
-              root_folder_id: addition.root_folder_id,
-              upload_concurrency: addition.upload_concurrency,
-            }
-          : addition,
-    )
+    const additionStr = JSON.stringify(addition)
     setStorage("addition", additionStr)
-    const payload: Storage & {
-      quark_qr_session_id?: string
-      cloud_login_id?: string
-      wps_qr_session_id?: string
-    } = {
+    const payload: Storage & { login_id?: string } = {
       ...storage,
       addition: additionStr,
     }
-    if (storage.driver === "Quark" && quarkQrSessionId()) {
-      payload.quark_qr_session_id = quarkQrSessionId()
-    }
-    if (storage.driver === "MiCloud" && loginId())
-      payload.cloud_login_id = loginId()
-    if (storage.driver === "WPS" && loginId())
-      payload.wps_qr_session_id = loginId()
+    if (loginId()) payload.login_id = loginId()
     return r.post(`/admin/storage/${id ? "update" : "create"}`, payload)
   })
+  const save = async () => {
+    if (drivers()[storage.driver].config.need_ms) {
+      notify.info(t("manage.add_storage-tips"))
+      window.open(joinBase("/@manage/messenger"), "_blank")
+    }
+    const resp = await ok()
+    // TODO maybe can use handleRrespWithNotifySuccess
+    handleResp(
+      resp,
+      () => {
+        notify.success(t("global.save_success"))
+        back()
+      },
+      (msg, code) => {
+        if (code === 409 && loginId()) updateLogin("", false)
+        if (resp.data?.id) {
+          to(`/@manage/storages/edit/${resp.data.id}`)
+        }
+      },
+    )
+  }
+  // Save as soon as the sign-in finishes, unless a new storage still needs
+  // its mount path.
+  const onSignedIn = () => {
+    if (!okLoading() && (id || String(storage.mount_path ?? "").trim()))
+      void save()
+  }
   const alert = createMemo(() => {
     const raw = drivers()[storage.driver]?.config.alert?.trim()
     if (!raw) return
@@ -215,7 +211,6 @@ const AddOrEdit = () => {
                 GetDefaultValue(item.type, item.default) as any,
               )
             }
-            setQuarkQrSessionId("")
             updateLogin("", false)
             setStorage("driver", value)
           }}
@@ -230,34 +225,20 @@ const AddOrEdit = () => {
             )}
           </Alert>
         </Show>
-        <Show when={storage.driver === "Quark"}>
-          <QuarkQrLogin
-            sessionId={quarkQrSessionId()}
-            isEdit={id !== undefined}
-            onAuthorized={setQuarkQrSessionId}
-            onClear={() => setQuarkQrSessionId("")}
-          />
-        </Show>
-        <Show when={storage.driver === "MiCloud"}>
-          <MiCloudLogin
-            storageId={Number(id || 0)}
-            addition={addition}
-            sessionId={loginId()}
-            saving={okLoading()}
-            onLogin={updateLogin}
-            onChange={(key, value) => setAddition(key, value)}
-          />
-        </Show>
-        <Show when={storage.driver === "WPS"}>
-          <WpsQrLogin
-            sessionId={loginId()}
-            cookie={String(addition.cookie ?? "")}
-            customUA={String(addition.custom_ua ?? "")}
-            isEdit={id !== undefined}
-            saving={okLoading()}
-            onLogin={updateLogin}
-            onCookie={(value) => setAddition("cookie", value)}
-          />
+        {/* keyed by driver: switching drivers ends the running sign-in */}
+        <Show when={loginMethods().length > 0 ? storage.driver : undefined}>
+          {(driver) => (
+            <StorageLogin
+              driver={driver}
+              storageId={Number(id || 0)}
+              methods={loginMethods()}
+              addition={addition}
+              saving={okLoading()}
+              sessionId={loginId()}
+              onLogin={updateLogin}
+              onDone={onSignedIn}
+            />
+          )}
         </Show>
       </VStack>
       <ResponsiveGrid>
@@ -278,41 +259,18 @@ const AddOrEdit = () => {
           <For each={drivers()[storage.driver].additional}>
             {(item) => (
               <Show
-                when={
-                  !(
-                    storage.driver === "MiCloud" &&
-                    ["user_id", "pass_token"].includes(item.name)
-                  ) &&
-                  !(storage.driver === "WPS" && item.name === "cookie") &&
-                  isItemVisible(
-                    item,
-                    addition,
-                    drivers()[storage.driver].additional,
-                  )
-                }
+                when={isItemVisible(
+                  item,
+                  addition,
+                  drivers()[storage.driver].additional,
+                )}
               >
                 <Item
                   {...item}
-                  required={
-                    storage.driver === "Quark" &&
-                    item.name === "cookie" &&
-                    quarkQrSessionId() !== ""
-                      ? false
-                      : item.required
-                  }
                   driver={storage.driver}
                   additionValues={addition}
                   value={addition[item.name] as any}
-                  onChange={(val: any) => {
-                    if (
-                      storage.driver === "Quark" &&
-                      item.name === "cookie" &&
-                      quarkQrSessionId()
-                    ) {
-                      setQuarkQrSessionId("")
-                    }
-                    setAddition(item.name, val)
-                  }}
+                  onChange={(val: any) => setAddition(item.name, val)}
                 />
               </Show>
             )}
@@ -322,35 +280,8 @@ const AddOrEdit = () => {
       <Button
         mt="$2"
         loading={okLoading()}
-        disabled={needsLogin()}
-        onClick={async () => {
-          if (drivers()[storage.driver].config.need_ms) {
-            notify.info(t("manage.add_storage-tips"))
-            window.open(joinBase("/@manage/messenger"), "_blank")
-          }
-          const resp = await ok()
-          // TODO maybe can use handleRrespWithNotifySuccess
-          handleResp(
-            resp,
-            () => {
-              notify.success(t("global.save_success"))
-              back()
-            },
-            (msg, code) => {
-              if (
-                code === 409 &&
-                storage.driver === "Quark" &&
-                quarkQrSessionId()
-              ) {
-                setQuarkQrSessionId("")
-              }
-              if (code === 409 && loginId()) updateLogin("", false)
-              if (resp.data?.id) {
-                to(`/@manage/storages/edit/${resp.data.id}`)
-              }
-            },
-          )
-        }}
+        disabled={loginPending()}
+        onClick={save}
       >
         {t(`global.${id ? "save" : "add"}`)}
       </Button>
