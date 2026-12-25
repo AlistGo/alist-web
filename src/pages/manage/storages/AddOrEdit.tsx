@@ -1,6 +1,6 @@
 import { Alert, AlertIcon, Button, Heading, VStack } from "@hope-ui/solid"
 import { createMemo, createSignal, For, Show } from "solid-js"
-import { MaybeLoading } from "~/components"
+import { DriverSelect, MaybeLoading } from "~/components"
 import { useFetch, useRouter, useT } from "~/hooks"
 import { handleResp, joinBase, notify, r } from "~/utils"
 import {
@@ -71,8 +71,14 @@ export function isItemVisible(
 
 const AddOrEdit = () => {
   const t = useT()
-  const { params, back, to } = useRouter()
+  const { params, back, to, searchParams } = useRouter()
   const { id } = params
+  // /@manage/storages/add?clone=<id> opens the create form prefilled from an
+  // existing storage, leaving the source storage untouched.
+  const cloneId = () => {
+    const raw = searchParams.clone
+    return String((Array.isArray(raw) ? raw[0] : raw) ?? "")
+  }
   const [driversLoading, loadDrivers] = useFetch(
     (): PResp<Drivers> => r.get("/admin/driver/list"),
     true,
@@ -85,6 +91,10 @@ const AddOrEdit = () => {
 
   const [storageLoading, loadStorage] = useFetch(
     (): PResp<Storage> => r.get(`/admin/storage/get?id=${id}`),
+    true,
+  )
+  const [cloneLoading, loadClone] = useFetch(
+    (): PResp<Storage> => r.get(`/admin/storage/get?id=${cloneId()}`),
     true,
   )
   const [driverLoading, loadDriver] = useFetch(
@@ -103,8 +113,23 @@ const AddOrEdit = () => {
       )
     })
   }
+  const initClone = async () => {
+    const cloneResp = await loadClone()
+    handleResp(cloneResp, async (storageData) => {
+      const payload: Record<string, any> = { ...storageData }
+      delete payload.id
+      payload.mount_path = `${storageData.mount_path}-copy`
+      payload.order = (storageData.order ?? 0) + 1
+      setStorage(payload as Storage)
+      setAddition(JSON.parse(storageData.addition))
+      const driversResp = await loadDrivers()
+      handleResp(driversResp, setDrivers)
+    })
+  }
   if (id) {
     initEdit()
+  } else if (cloneId()) {
+    initClone()
   } else {
     initAdd()
   }
@@ -174,22 +199,21 @@ const AddOrEdit = () => {
   })
   return (
     <MaybeLoading
-      loading={id ? storageLoading() || driverLoading() : driversLoading()}
+      loading={
+        id
+          ? storageLoading() || driverLoading()
+          : cloneId()
+            ? cloneLoading() || driversLoading()
+            : driversLoading()
+      }
     >
       <Heading mb="$2">{t(`global.${id ? "edit" : "add"}`)}</Heading>
       <VStack mb="$2" spacing="$2">
-        <Item
-          name="driver"
-          default=""
+        <DriverSelect
+          options={id ? [storage.driver] : Object.keys(drivers())}
+          value={storage.driver}
           readonly={id !== undefined}
           required
-          searchable
-          type={Type.Select}
-          options={id ? storage.driver : Object.keys(drivers()).join(",")}
-          value={storage.driver}
-          full_name_path="storages.common.driver"
-          options_prefix="drivers.drivers"
-          driver="drivers"
           onChange={(value) => {
             for (const item of drivers()[value].common) {
               setStorage(

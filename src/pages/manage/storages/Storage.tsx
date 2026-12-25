@@ -46,6 +46,15 @@ function StorageOp(props: StorageProps) {
         {t("global.edit")}
       </Button>
       <Button
+        variant="subtle"
+        colorScheme="accent"
+        onClick={() => {
+          to(`/@manage/storages/add?clone=${props.storage.id}`)
+        }}
+      >
+        {t("global.clone")}
+      </Button>
+      <Button
         loading={enableOrDisableLoading()}
         colorScheme={props.storage.disabled ? "success" : "warning"}
         onClick={async () => {
