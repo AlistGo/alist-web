@@ -3,6 +3,7 @@
   "add": "Add",
   "edit": "Edit",
   "delete": "Delete",
+  "clone": "Clone",
   "save": "Save",
   "update": "Update",
   "copied": "Copied",
@@ -41,3 +42,4 @@
   "generate_strm_hide": "Hide",
   "generate_strm_background": "The task keeps running in the background. Track it in the task center."
 }
+
