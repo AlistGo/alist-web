@@ -363,8 +363,15 @@ export const usePath = () => {
     const currentPath = pathname()
     const userPermissions = me().permissions || []
     // 如果是403权限错误，返回到根目录并显示权限目录
+    // 但如果用户拥有根目录权限，403 表示需要输入密码
     if (code === 403) {
-      if (currentPath === "/" || userPermissions.length === 0) {
+      const hasRootPermission = userPermissions.some(
+        (perm) => perm.path === "/",
+      )
+      if (
+        !hasRootPermission &&
+        (currentPath === "/" || userPermissions.length === 0)
+      ) {
         const permDirs = userPermissions.map((perm) => ({
           name: perm.path.split("/").filter(Boolean).pop() || perm.path,
           size: 0,
