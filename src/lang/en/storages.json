@@ -3,6 +3,8 @@
     "mount_path": "Mount Path",
     "mount_path-tips": "The path you want to mount to, it is unique and cannot be repeated",
     "driver": "Driver",
+    "popular_drivers": "Popular drivers",
+    "search_driver": "Search drivers...",
     "order": "Order",
     "order-tips": "Use to sort",
     "status": "Status",
