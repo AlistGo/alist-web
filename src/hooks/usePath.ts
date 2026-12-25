@@ -41,11 +41,8 @@ export const setGlobalPage = (page: number) => {
   globalPage = page
   // console.log("setGlobalPage", globalPage)
 }
-export const resetGlobalPage = () => {
-  setGlobalPage(1)
-}
 export const usePath = () => {
-  const { pathname, to, searchParams } = useRouter()
+  const { pathname, to, searchParams, setSearchParams } = useRouter()
   const perfEnabled = import.meta.env.DEV
 
   const cancelPendingObj = (reason: string) => {
@@ -446,14 +443,27 @@ export const usePath = () => {
       const path = pathname()
       cancelPendingObj(`refresh: ${path}`)
       cancelPendingList(`refresh: ${path}`)
-      clearHistory(path, globalPage)
+      // Only the pagination mode has its page in the URL, the others start over
+      const page =
+        pagination.type === "pagination"
+          ? parseInt(searchParams["page"], 10) || 1
+          : 1
+      clearHistory(path, page)
       globalHasMore = false
       globalHasMoreKnown = false
-      resetGlobalPage()
+      setGlobalPage(page)
       ObjStore.setObjs([])
       ObjStore.setTotal(0)
       const perPage = clampPerPage()
-      await handlePathChange(path, 1, retry_pass, force ?? true, perPage)
+      await handlePathChange(path, page, retry_pass, force ?? true, perPage)
+      // The page is gone, for example after deleting all its files
+      if (page > 1 && objStore.total > 0 && objStore.objs.length === 0) {
+        const lastPage = Math.max(1, Math.ceil(objStore.total / perPage))
+        if (path === pathname() && lastPage < page) {
+          clearHistory(path, lastPage)
+          setSearchParams({ page: lastPage }, { replace: true })
+        }
+      }
       window.scroll({ top: 0, behavior: "smooth" })
     },
     loadMore: loadMore,
