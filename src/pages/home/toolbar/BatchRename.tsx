@@ -138,12 +138,12 @@ export const BatchRename = () => {
         let suffix = ""
         const lastDotIndex = obj.name.lastIndexOf(".")
         if (lastDotIndex !== -1) {
-          suffix = obj.name.substring(lastDotIndex + 1)
+          suffix = obj.name.substring(lastDotIndex)
         }
 
         const renameObj: RenameObj = {
           src_name: obj.name,
-          new_name: srcName() + tempNum + "." + suffix,
+          new_name: srcName() + tempNum + suffix,
         }
         tempNum = (parseInt(tempNum) + 1)
           .toString()
