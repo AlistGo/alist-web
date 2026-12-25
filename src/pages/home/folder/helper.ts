@@ -1,5 +1,5 @@
 import { Checkbox, hope } from "@hope-ui/solid"
-import { createEffect, onCleanup } from "solid-js"
+import { batch, createEffect, onCleanup } from "solid-js"
 import { useContextMenu } from "solid-contextmenu"
 import SelectionArea from "@viselect/vanilla"
 import {
@@ -31,10 +31,14 @@ export function useSelectWithMouse() {
   }
 
   const restoreSelectionCache = () => {
-    if (selectedCache === null) return false
-    for (let i = 0; i < objStore.objs.length; ++i) {
-      selectIndex(i, selectedCache.indexOf(objStore.objs[i]) >= 0)
-    }
+    const cache = selectedCache
+    if (cache === null) return false
+    // update every item at once, or each one re-renders the whole selection
+    batch(() => {
+      for (let i = 0; i < objStore.objs.length; ++i) {
+        selectIndex(i, cache.indexOf(objStore.objs[i]) >= 0)
+      }
+    })
     return true
   }
 
