@@ -1033,6 +1033,10 @@
     "root_folder_path": "Root folder path",
     "tenant_id": "Tenant id"
   },
+  "Pabbel Drive": {
+    "cookie": "Cookie",
+    "cookie-tips": "Paste the Cookie request header value from drive.pabbel.com/api/drive while signed in."
+  },
   "PikPak": {
     "api_domain": "Api domain",
     "api_domains": {
