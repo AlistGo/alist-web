@@ -1,4 +1,5 @@
 import axios from "axios"
+import { loginRedirect } from "./loginRedirect"
 import { api, log } from "."
 import { bus, notify } from "."
 import { clearUserData } from "~/utils/auth"
@@ -37,14 +38,18 @@ instance.interceptors.request.use(
 
 // Login responses contain QR codes or temporary session IDs. Axios errors
 // may also carry the phone number, SMS code or manual credentials in config.
-const hasStorageCredentials = (url = "") =>
-  /^\/admin\/storage\/(?:login|create|update|get|list)(?:[/?]|$)/.test(url)
+// MCP key creation returns a one-time secret.
+const hasCredentials = (url = "") =>
+  /\/mcp-keys(?:[/?]|$)/.test(url) ||
+  /^\/admin\/storage\/(?:login|cloud_login|wps_qr|create|update|get|list)(?:[/?]|$)/.test(
+    url,
+  )
 
 // response interceptor
 instance.interceptors.response.use(
   (response) => {
     const resp = response.data
-    if (!hasStorageCredentials(response.config.url)) log(resp)
+    if (!hasCredentials(response.config.url)) log(resp)
     // if (resp.code === 401) {
     //   notify.error(resp.message);
     //   bus.emit(
@@ -56,8 +61,8 @@ instance.interceptors.response.use(
   },
   (error) => {
     // response error
-    if (hasStorageCredentials(error.config?.url)) {
-      console.error("Storage request failed", error.response?.status)
+    if (hasCredentials(error.config?.url)) {
+      console.error("Request failed", error.response?.status)
     } else {
       console.error(error)
     }
@@ -78,10 +83,7 @@ instance.interceptors.response.use(
         notify.error(globalT("session.session_inactive"))
         // 清空本地登录态并跳转登录页
         clearUserData()
-        bus.emit(
-          "to",
-          `/@login?redirect=${encodeURIComponent(window.location.pathname)}`,
-        )
+        bus.emit("to", loginRedirect())
         return {
           code: 403,
           message: errorMessage,

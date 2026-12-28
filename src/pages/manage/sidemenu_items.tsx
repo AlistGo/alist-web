@@ -8,6 +8,7 @@ import {
   BsJoystick,
   BsMedium,
   BsFingerprint,
+  BsPlug,
   BsFront,
   BsCloudUploadFill,
   BsSearch,
@@ -44,6 +45,13 @@ export const side_menu_items: SideMenuItem[] = [
     to: "/@manage",
     role: UserRole.GUEST,
     component: lazy(() => import("./users/Profile")),
+  },
+  {
+    title: "manage.sidemenu.mcp",
+    icon: BsPlug,
+    to: "/@manage/mcp",
+    role: UserRole.GENERAL,
+    component: lazy(() => import("./MCP")),
   },
   {
     title: "manage.sidemenu.settings",
