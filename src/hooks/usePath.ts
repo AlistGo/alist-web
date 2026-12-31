@@ -22,6 +22,7 @@ import {
   notify,
   pathJoin,
 } from "~/utils"
+import { pageAfterRefresh } from "~/utils/pagination"
 import { useFetch } from "./useFetch"
 import { useRouter } from "./useRouter"
 
@@ -456,12 +457,17 @@ export const usePath = () => {
       ObjStore.setTotal(0)
       const perPage = clampPerPage()
       await handlePathChange(path, page, retry_pass, force ?? true, perPage)
-      // The page is gone, for example after deleting all its files
-      if (page > 1 && objStore.total > 0 && objStore.objs.length === 0) {
-        const lastPage = Math.max(1, Math.ceil(objStore.total / perPage))
-        if (path === pathname() && lastPage < page) {
-          clearHistory(path, lastPage)
-          setSearchParams({ page: lastPage }, { replace: true })
+      // Only a successful response says which pages are left
+      if (objStore.state === State.Folder && path === pathname()) {
+        const target = pageAfterRefresh(
+          page,
+          objStore.objs.length,
+          objStore.total,
+          perPage,
+        )
+        if (target !== page) {
+          clearHistory(path, target)
+          setSearchParams({ page: target }, { replace: true })
         }
       }
       window.scroll({ top: 0, behavior: "smooth" })
