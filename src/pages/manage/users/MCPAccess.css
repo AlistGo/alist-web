@@ -1,0 +1,175 @@
+.mcp-access.mcp-switcher {
+  flex-wrap: wrap;
+  gap: 0 clamp(10px, 2vw, 20px);
+}
+.mcp-access p.mcp-access-note,
+.mcp-rule-global,
+.mcp-rule-preview {
+  margin-block: 18px;
+  padding: 14px 18px;
+  background: var(--frost);
+  border: 1px solid var(--edge);
+  border-radius: 12px;
+  color: var(--ink);
+}
+.mcp-rule-global {
+  padding: 0;
+}
+.mcp-rule-global > p {
+  padding: 16px;
+}
+.mcp-rules .mcp-site-filters {
+  grid-template-columns: minmax(9rem, 0.45fr) minmax(0, 1fr) auto;
+}
+.mcp-rules li + li {
+  border-top: 1px solid var(--stroke);
+}
+.mcp-rule-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) auto;
+  gap: 16px;
+  align-items: center;
+  padding: 16px 18px;
+}
+.mcp-rule-row dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.mcp-rule-row :is(dt, p) {
+  font-size: 13px;
+  color: var(--muted);
+}
+.mcp-rule-row dd p,
+.mcp-quota > p {
+  text-wrap: pretty;
+}
+.mcp-rule-row dd[data-mode="disabled"] {
+  color: var(--red);
+}
+.mcp-rule-row dd[data-mode="scoped"] {
+  color: var(--blue);
+}
+.mcp-rule-choice {
+  display: grid;
+  gap: 6px;
+  font-weight: 600;
+  margin: 16px 0 6px;
+}
+.mcp-rule-mode,
+.mcp-rule-modal .mcp-quota input {
+  font: inherit;
+  font-weight: 400;
+  color: var(--ink);
+  background: var(--surface);
+  min-height: 44px;
+  min-width: 0;
+  width: 100%;
+  border: 1px solid var(--muted);
+  border-radius: 8px;
+  padding: 8px 12px;
+}
+.mcp-rule-modal fieldset {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 16px;
+  border: none;
+  padding: 0;
+  min-width: 0;
+  margin-top: 16px;
+}
+.mcp-rule-modal legend {
+  font-weight: 600;
+}
+.mcp-rule-modal .mcp-rule-ops label {
+  display: flex;
+  min-height: 44px;
+  gap: 10px;
+  align-items: center;
+  cursor: pointer;
+  padding: 6px 0;
+}
+.mcp-rule-modal .mcp-quota {
+  row-gap: 10px;
+}
+.mcp-quota > p {
+  grid-column: 1/-1;
+}
+.mcp-quota > div {
+  min-width: 0;
+}
+.mcp-quota label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+.mcp-rule-modal .mcp-quota input[aria-invalid="true"] {
+  border-color: var(--red);
+}
+.mcp-rule-modal .mcp-quota input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+.mcp-quota p.mcp-warning {
+  display: block;
+  margin-top: 4px;
+  color: var(--red);
+}
+.mcp-rule-modal label:has(input:disabled) {
+  color: var(--muted);
+  cursor: default;
+}
+.mcp-rule-modal input[type="checkbox"] {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent);
+}
+.mcp-rule-modal :is(input, select):focus-visible,
+.mcp-rules .mcp-site-list:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+.mcp-rule-preview p + p {
+  margin-top: 6px;
+  color: var(--ink);
+}
+@container (max-width:650px) {
+  .mcp-rules .mcp-site-filters {
+    grid-template-columns: minmax(0, 0.7fr) minmax(0, 1fr);
+    gap: 12px;
+  }
+  .mcp-rules .mcp-site-filters .mcp-group {
+    grid-column: 1/-1;
+  }
+  .mcp-rule-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding: 12px;
+    gap: 8px;
+  }
+  .mcp-rule-row dl {
+    grid-column: 1/-1;
+    grid-row: 2;
+  }
+}
+@container (max-width:490px) {
+  .mcp-rule-modal fieldset,
+  .mcp-rules .mcp-site-filters {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@container (max-width:340px) {
+  .mcp-switcher button {
+    font-size: 13px;
+  }
+  .mcp-rule-row dl {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+  .mcp-rule-row dl > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+}

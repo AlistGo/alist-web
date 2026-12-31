@@ -1,4 +1,5 @@
 import { Resp } from "~/types"
+import { loginRedirect } from "./loginRedirect"
 import { bus, notify } from "."
 
 export const handleResp = <T>(
@@ -18,10 +19,7 @@ export const handleResp = <T>(
       if (location.pathname === "/@manage") {
         bus.emit("to", "/")
       } else {
-        bus.emit(
-          "to",
-          `/@login?redirect=${encodeURIComponent(location.pathname)}`,
-        )
+        bus.emit("to", loginRedirect())
       }
       return
     }
