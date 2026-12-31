@@ -22,6 +22,7 @@ import {
   notify,
   pathJoin,
 } from "~/utils"
+import { pageAfterRefresh } from "~/utils/pagination"
 import { useFetch } from "./useFetch"
 import { useRouter } from "./useRouter"
 
@@ -41,11 +42,8 @@ export const setGlobalPage = (page: number) => {
   globalPage = page
   // console.log("setGlobalPage", globalPage)
 }
-export const resetGlobalPage = () => {
-  setGlobalPage(1)
-}
 export const usePath = () => {
-  const { pathname, to, searchParams } = useRouter()
+  const { pathname, to, searchParams, setSearchParams } = useRouter()
   const perfEnabled = import.meta.env.DEV
 
   const cancelPendingObj = (reason: string) => {
@@ -446,14 +444,32 @@ export const usePath = () => {
       const path = pathname()
       cancelPendingObj(`refresh: ${path}`)
       cancelPendingList(`refresh: ${path}`)
-      clearHistory(path, globalPage)
+      // Only the pagination mode has its page in the URL, the others start over
+      const page =
+        pagination.type === "pagination"
+          ? parseInt(searchParams["page"], 10) || 1
+          : 1
+      clearHistory(path, page)
       globalHasMore = false
       globalHasMoreKnown = false
-      resetGlobalPage()
+      setGlobalPage(page)
       ObjStore.setObjs([])
       ObjStore.setTotal(0)
       const perPage = clampPerPage()
-      await handlePathChange(path, 1, retry_pass, force ?? true, perPage)
+      await handlePathChange(path, page, retry_pass, force ?? true, perPage)
+      // Only a successful response says which pages are left
+      if (objStore.state === State.Folder && path === pathname()) {
+        const target = pageAfterRefresh(
+          page,
+          objStore.objs.length,
+          objStore.total,
+          perPage,
+        )
+        if (target !== page) {
+          clearHistory(path, target)
+          setSearchParams({ page: target }, { replace: true })
+        }
+      }
       window.scroll({ top: 0, behavior: "smooth" })
     },
     loadMore: loadMore,
