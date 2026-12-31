@@ -30,6 +30,7 @@ export const Delete = () => {
   })
   return (
     <Modal
+      centered
       blockScrollOnMount={false}
       opened={isOpen()}
       onClose={onClose}

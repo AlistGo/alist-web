@@ -1,0 +1,63 @@
+.mcp-center .hope-modal__body > :is(p, strong, label) {
+  display: block;
+  margin-block: 0 14px;
+}
+.mcp-center .mcp-event:last-child {
+  padding-bottom: 0;
+}
+.mcp-center .mcp-event svg {
+  display: inline-block;
+  color: var(--purple);
+  margin-right: 8px;
+  vertical-align: -2px;
+}
+.mcp-center .hope-modal__header span:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+.mcp-center .hope-modal__footer {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.mcp-center .mcp-row:first-child {
+  margin-bottom: 16px;
+}
+.mcp-center .mcp-row p {
+  flex: 1 1 13rem;
+  color: var(--muted);
+}
+.mcp-center label:has(input) {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  cursor: pointer;
+}
+.mcp-center input[type="checkbox"] {
+  flex: none;
+  width: 19px;
+  height: 19px;
+  accent-color: var(--accent);
+}
+.mcp-center :is(input:not([type="checkbox"]), select) {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  margin-top: 8px;
+  padding: 8px;
+  border: 1px solid var(--muted);
+  border-radius: 8px;
+  color: var(--ink);
+  background: var(--surface);
+}
+.mcp-center :is(input, select):focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
+.mcp-center .hope-modal__footer button {
+  min-height: 44px;
+  white-space: normal;
+  height: auto;
+  padding-block: 8px;
+}
