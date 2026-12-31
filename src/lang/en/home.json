@@ -198,6 +198,7 @@
     "upload-tips": "Drag files here to upload, or click:",
     "release": "Release to upload",
     "no_files_drag": "No files were dragged in.",
+    "read_folder_failed": "Could not read the folder {{name}}, so it was not uploaded: {{error}}",
     "upload_files": "Choose Files",
     "upload_folder": "Choose Folder",
     "pending": "Pending",
