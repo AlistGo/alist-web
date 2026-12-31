@@ -24,7 +24,8 @@ import { getFileSize, joinBase, notify, pathJoin, r } from "~/utils"
 import { asyncPool } from "~/utils/async_pool"
 import { createStore } from "solid-js/store"
 import { UploadFileProps, StatusBadge } from "./types"
-import { File2Upload, traverseFileTree } from "./util"
+import { File2Upload } from "./util"
+import { traverseFileTree } from "./traverse"
 import { SelectWrapper } from "~/components"
 import { getUploads } from "./uploads"
 import { TaskState } from "~/pages/manage/tasks/Task"
@@ -328,11 +329,22 @@ const Upload = () => {
                 folderEntries.push(entry)
               }
             }
+            let failed = false
             for (const entry of folderEntries) {
-              const innerFiles = await traverseFileTree(entry)
-              res.push(...innerFiles)
+              try {
+                const innerFiles = await traverseFileTree(entry)
+                res.push(...innerFiles)
+              } catch (e: any) {
+                failed = true
+                notify.error(
+                  t("home.upload.read_folder_failed", {
+                    name: entry.name,
+                    error: e?.message ?? String(e),
+                  }),
+                )
+              }
             }
-            if (res.length === 0) {
+            if (res.length === 0 && !failed) {
               notify.warning(t("home.upload.no_files_drag"))
             }
             handleAddFiles(res)
