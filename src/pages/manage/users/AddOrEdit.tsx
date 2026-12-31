@@ -26,11 +26,11 @@ import {
 import { MaybeLoading, FolderChooseInput } from "~/components"
 import { useFetch, useRouter, useT } from "~/hooks"
 import { handleResp, notify, r } from "~/utils"
-import { PEmptyResp, PResp, User } from "~/types"
+import { PEmptyResp, PResp, User, UserMethods } from "~/types"
 import { createStore } from "solid-js/store"
 import { For, Show, createSignal } from "solid-js"
 import { me } from "~/store"
-import { PublicKeys } from "./PublicKeys"
+import { MCPKeys } from "./MCPKeys"
 import { getRoleList } from "~/utils/api"
 
 const AddOrEdit = () => {
@@ -301,6 +301,9 @@ const AddOrEdit = () => {
           </Button>
         </VStack>
       </MaybeLoading>
+      <Show when={user.id && !UserMethods.is_guest(user)}>
+        <MCPKeys userId={user.id} />
+      </Show>
     </VStack>
   )
 }

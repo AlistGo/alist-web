@@ -83,6 +83,8 @@ const HelpText = (props: { text: string }) => {
 
 const Item = (props: ItemProps) => {
   const t = useT()
+  const isPabbelCookie =
+    props.driver === "Pabbel Drive" && props.name === "cookie"
   const isFolderPathField =
     props.type === Type.String &&
     !props.readonly &&
@@ -164,7 +166,10 @@ const Item = (props: ItemProps) => {
         <Match when={props.type === Type.String}>
           <Input
             id={props.name}
-            type={props.name == "password" ? "password" : "text"}
+            type={
+              props.name === "password" || isPabbelCookie ? "password" : "text"
+            }
+            autocomplete={isPabbelCookie ? "off" : undefined}
             readOnly={props.readonly}
             value={props.value as string}
             onChange={
